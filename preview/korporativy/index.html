@@ -896,6 +896,8 @@
   .story-more summary::-webkit-details-marker{display:none;}
   .story-more summary::after{content:'';width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/14px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 14px no-repeat;transition:transform .4s var(--ease);}
   .story-more[open] summary::after{transform:rotate(45deg);}
+  /* 21.11 Замечание Тимофея: на телефоне фото на первом экране обрезалось полосой 16:9. Квадрат, кадр целиком */
+  @media (max-width:900px){.hero-photo{aspect-ratio:1/1 !important;}}
   /* 21.11 Точки-разделители только на телефоне: балагур, кейсы, стоимость */
   @media (max-width:900px){
     .fear > div::before,.op-list li::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:.18em;}
@@ -989,8 +991,8 @@
       <p class="lead rv one-line">Живые фрагменты с&nbsp;корпоративов.</p>
     </div>
     <div class="video-grid two" data-stagger>
-      <div class="video-card rv" data-kinescope="vVMaD2ZCRL96uuDi7NVyje"><div class="video-thumb"><img class="poster" src="/korporativy/video/corp-promo.jpg" alt="Корпоративное промо Тимофея Арапова" loading="lazy"><span class="tag">01 · Корпоративное промо</span><div class="play"></div></div><div class="vinfo"><h3>Корпоративное промо</h3><p>Как проходит вечер&nbsp;для&nbsp;компании</p></div></div>
-      <div class="video-card rv" data-video="/korporativy/video/game-promo.mp4"><div class="video-thumb"><img class="poster" src="/korporativy/video/game-promo.jpg" alt="Интерактив с гостями: Тимофей Арапов показывает фокусы" loading="lazy"><span class="tag">02 · Интерактив с&nbsp;гостями</span><div class="play"></div></div><div class="vinfo"><h3>Интерактив с&nbsp;гостями</h3><p>Фокусы и&nbsp;игры, в&nbsp;которые включается весь&nbsp;стол</p></div></div>
+      <div class="video-card rv" data-kinescope="vVMaD2ZCRL96uuDi7NVyje"><div class="video-thumb"><img class="poster" src="/korporativy/video/corp-promo.jpg" alt="Корпоративное промо Тимофея Арапова" loading="lazy"><span class="tag">01 · Корпоративное промо · 2026</span><div class="play"></div></div><div class="vinfo"><h3>Корпоративное промо</h3><p>Как проходит вечер&nbsp;для&nbsp;компании, 2026</p></div></div>
+      <div class="video-card rv" data-kinescope="shPWLDh9azfKszFFXSjtPD"><div class="video-thumb"><img class="poster" src="/korporativy/images/formats/bolshoy.jpg" alt="Тимофей Арапов на сцене рядом с группой" loading="lazy"><span class="tag">02 · Интервью в&nbsp;офисе · 2022</span><div class="play"></div></div><div class="vinfo"><h3>Новогоднее интервью в&nbsp;офисе</h3><p>Корпоратив в&nbsp;офисе, 2022</p></div></div>
     </div>
   </div>
 </section>
