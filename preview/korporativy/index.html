@@ -896,6 +896,27 @@
   .story-more summary::-webkit-details-marker{display:none;}
   .story-more summary::after{content:'';width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/14px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 14px no-repeat;transition:transform .4s var(--ease);}
   .story-more[open] summary::after{transform:rotate(45deg);}
+  /* 21.11 Точки-разделители только на телефоне: балагур, кейсы, стоимость */
+  @media (max-width:900px){
+    .fear > div::before,.op-list li::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:.18em;}
+    .story ol{list-style:none;padding-left:0;}
+    .story ol li{position:relative;padding-left:18px;}
+    .story ol li::before{content:'';position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  }
+  /* 21.11 Фотоблок «Моменты»: лента фотоплёнки, кадры целиком, одной высоты */
+  .moments{padding-top:0;padding-bottom:96px;}
+  .film{position:relative;background:#0b0b0a;padding:34px 0;margin-top:8px;}
+  .film::before,.film::after{content:'';position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,transparent 0 16px,rgba(212,180,124,.2) 16px 26px);-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
+  .film::before{top:12px;}
+  .film::after{bottom:12px;}
+  .film-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(24px,calc((100vw - 1240px)/2));scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;}
+  .film-track::-webkit-scrollbar{display:none;}
+  .mo{margin:0;flex:0 0 auto;scroll-snap-align:center;position:relative;}
+  .mo img{display:block;height:400px;width:auto;aspect-ratio:3/2;object-fit:cover;outline:1px solid rgba(212,180,124,.32);outline-offset:-1px;filter:grayscale(1) contrast(1.06) brightness(.96);transition:filter .8s var(--ease);}
+  @media (hover:hover){.mo:hover img{filter:grayscale(0) contrast(1) brightness(1);}}
+  .mo span{position:absolute;left:12px;bottom:10px;font-size:10px;letter-spacing:.24em;color:rgba(212,180,124,.8);font-weight:600;}
+  .film-hint{margin:18px 0 0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);text-align:center;}
+  @media (max-width:900px){.film{padding:26px 0;} .film::before{top:8px;} .film::after{bottom:8px;} .film-track{gap:10px;padding:0 20px;} .mo img{height:210px;} .moments{padding-bottom:64px;}}
 </style>
 </head>
 <body>
@@ -917,9 +938,9 @@
       <a href="#price">Стоимость</a>
       <a href="#faq">Вопросы</a>
       <a href="/preview/" class="nav-home">Главная</a>
-      <a href="https://t.me/+79522875375" class="nav-cta-mobile" target="_blank" rel="noopener">Написать в&nbsp;Telegram&nbsp;→</a>
+      <a href="https://t.me/timarapov" class="nav-cta-mobile" target="_blank" rel="noopener">Написать в&nbsp;Telegram&nbsp;→</a>
     </div>
-    <a href="https://t.me/+79522875375" class="btn btn-gold nav-cta mag" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a>
+    <a href="https://t.me/timarapov" class="btn btn-gold nav-cta mag" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a>
     <button class="menu-toggle" aria-label="Меню" aria-expanded="false" aria-controls="nav-links">☰</button>
   </nav>
 </header>
@@ -936,7 +957,7 @@
       <div class="hero-copy">
         <p class="lead rv hero-lead hero-one" style="--d:.5s">Не&nbsp;только развлечение, а&nbsp;душевный вечер, где коллеги находят то, что&nbsp;их&nbsp;объединяет.</p>
         <div class="hero-actions rv" style="--d:.65s">
-          <a href="https://t.me/+79522875375" class="btn btn-gold mag" target="_blank" rel="noopener">Написать в&nbsp;Telegram <span class="arr">→</span></a>
+          <a href="https://t.me/timarapov" class="btn btn-gold mag" target="_blank" rel="noopener">Написать в&nbsp;Telegram <span class="arr">→</span></a>
         </div>
       </div>
       <figure class="hero-photo mask" style="--d:.3s">
@@ -972,6 +993,24 @@
       <div class="video-card rv" data-video="/korporativy/video/game-promo.mp4"><div class="video-thumb"><img class="poster" src="/korporativy/video/game-promo.jpg" alt="Интерактив с гостями: Тимофей Арапов показывает фокусы" loading="lazy"><span class="tag">02 · Интерактив с&nbsp;гостями</span><div class="play"></div></div><div class="vinfo"><h3>Интерактив с&nbsp;гостями</h3><p>Фокусы и&nbsp;игры, в&nbsp;которые включается весь&nbsp;стол</p></div></div>
     </div>
   </div>
+</section>
+
+<!-- 4б. ФОТО (21.11, фото Тимофея после встречи 18.11, отобраны 8 горизонтальных кадров 3:2, ч/б лента) -->
+<section class="moments light" id="moments">
+  <div class="wrap">
+    <div class="sec-head solo"><span class="eyebrow rv">Фото</span><h2 data-split>Моменты <em>с&nbsp;корпоративов</em></h2></div>
+  </div>
+  <div class="film rv"><div class="film-track" tabindex="0" aria-label="Фото с корпоративов">
+      <figure class="mo"><img src="/korporativy/images/moments/m01.jpg" alt="Тимофей Арапов в маске на сцене корпоратива WOLLMER" loading="lazy"><span>01</span></figure>
+      <figure class="mo"><img src="/korporativy/images/moments/m02.jpg" alt="Тимофей Арапов проводит интерактив с гостем на сцене" loading="lazy"><span>02</span></figure>
+      <figure class="mo"><img src="/korporativy/images/moments/m03.jpg" alt="Гости корпоратива поднимают руки вместе с ведущим" loading="lazy"><span>03</span></figure>
+      <figure class="mo"><img src="/korporativy/images/moments/m04.jpg" alt="Тимофей Арапов с гостьей у микрофона" loading="lazy"><span>04</span></figure>
+      <figure class="mo"><img src="/korporativy/images/moments/m05.jpg" alt="Тимофей Арапов с микрофоном на корпоративе WOLLMER" loading="lazy"><span>05</span></figure>
+      <figure class="mo"><img src="/korporativy/images/moments/m06.jpg" alt="Ведущий и гости на танцполе корпоратива" loading="lazy"><span>06</span></figure>
+      <figure class="mo"><img src="/korporativy/images/moments/m07.jpg" alt="Тимофей Арапов ведёт вечер в зале с люстрами" loading="lazy"><span>07</span></figure>
+      <figure class="mo"><img src="/korporativy/images/moments/m08.jpg" alt="Зал корпоратива WOLLMER во время программы" loading="lazy"><span>08</span></figure>
+  </div></div>
+  <div class="wrap"><p class="film-hint">Листайте&nbsp;вбок</p></div>
 </section>
 
 <!-- 7. СТИЛЬ ВЕДЕНИЯ -->
@@ -1046,7 +1085,7 @@
       <div><span class="eyebrow rv">Кто меня выбирает</span><h2 data-split>Компании, которые <em>мне&nbsp;доверяют</em></h2></div>
       <p class="lead rv"><span class="nowrap">IT-компании</span>, холдинги, бизнес и&nbsp;сотрудники&nbsp;ведомств.</p>
     </div>
-    <!-- Компании по словам Тимофея 30.09. Логотипы взяты с официальных сайтов компаний и Викисклада (Газпром). -->
+    <!-- Компании по словам Тимофея 30.09 + клиника «Эксимер» (встреча 18.11, логотип с spb.excimerclinic.ru). Логотипы взяты с официальных сайтов компаний и Викисклада (Газпром). -->
     <div class="logo-marquee rv" aria-label="Компании-заказчики">
       <div class="logo-track">
       <div class="logo-item"><img src="/korporativy/images/clients/rosatom.svg" alt="Росатом" loading="lazy"></div>
@@ -1057,6 +1096,7 @@
       <div class="logo-item"><img src="/korporativy/images/clients/pilki.svg" alt="Студии маникюра Пилки" loading="lazy"></div>
       <div class="logo-item"><img src="/korporativy/images/clients/diam-aero.png" alt="Диам-Аэро" loading="lazy"></div>
       <div class="logo-item"><img src="/korporativy/images/clients/mega.svg" alt="МЕГА Дыбенко" loading="lazy"></div>
+      <div class="logo-item"><img src="/korporativy/images/clients/excimer.svg" alt="Клиника Эксимер" loading="lazy"></div>
       <div class="logo-item secret"><span>Госведомства</span><small>больше ничего не&nbsp;скажу</small></div>
       <div class="logo-item"><img aria-hidden="true" src="/korporativy/images/clients/rosatom.svg" alt="Росатом" loading="lazy"></div>
       <div class="logo-item"><img aria-hidden="true" src="/korporativy/images/clients/superwave.svg" alt="SuperWave Group" loading="lazy"></div>
@@ -1066,6 +1106,7 @@
       <div class="logo-item"><img aria-hidden="true" src="/korporativy/images/clients/pilki.svg" alt="Студии маникюра Пилки" loading="lazy"></div>
       <div class="logo-item"><img aria-hidden="true" src="/korporativy/images/clients/diam-aero.png" alt="Диам-Аэро" loading="lazy"></div>
       <div class="logo-item"><img aria-hidden="true" src="/korporativy/images/clients/mega.svg" alt="МЕГА Дыбенко" loading="lazy"></div>
+      <div class="logo-item"><img aria-hidden="true" src="/korporativy/images/clients/excimer.svg" alt="Клиника Эксимер" loading="lazy"></div>
       <div class="logo-item secret"><span>Госведомства</span><small>больше ничего не&nbsp;скажу</small></div>
       </div>
     </div>
@@ -1097,6 +1138,13 @@
         <h3>держал зал до&nbsp;выхода артиста</h3>
         <p>Артист задерживался, а&nbsp;пауза в&nbsp;программе незаметно превратилась в&nbsp;живой разговор&nbsp;с&nbsp;залом.</p>
       </div>
+      <!-- История Тимофея со встречи 18.11 (записала Кристина) -->
+      <div class="case rv">
+        <span class="kicker">Реальная история</span>
+        <span class="big"><span data-count="12">12</span><small>раз</small></span>
+        <h3>собственник опаздывал к&nbsp;началу</h3>
+        <p>Пока его не&nbsp;было, я&nbsp;общался с&nbsp;гостями. Приехав, он сразу захотел выступить: я&nbsp;свернул блок программы и&nbsp;грамотно объявил&nbsp;собственника.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1113,8 +1161,8 @@
       <div class="op-main rv">
         <span class="kicker">До&nbsp;6&nbsp;часов</span>
         <div class="op-sum"><span class="nowrap">100 000–200 000</span>&nbsp;₽</div>
-        <p>Стоимость зависит от&nbsp;выбранной даты: декабрьские пятницы и&nbsp;субботы&nbsp;в&nbsp;пике.</p>
-        <a href="https://t.me/+79522875375" class="btn btn-gold mag" target="_blank" rel="noopener">Написать в&nbsp;Telegram <span class="arr">→</span></a>
+        <p>Будни декабря от&nbsp;150&nbsp;000&nbsp;₽. Пятницы и&nbsp;субботы <span class="nowrap">200&nbsp;000&nbsp;₽</span>.</p>
+        <a href="https://t.me/timarapov" class="btn btn-gold mag" target="_blank" rel="noopener">Написать в&nbsp;Telegram <span class="arr">→</span></a>
       </div>
       <ul class="op-list rv">
         <li>Бриф и&nbsp;сценарий&nbsp;под&nbsp;компанию</li>
@@ -1135,11 +1183,11 @@
       <div class="faq-side">
         <p class="rv">Не&nbsp;нашли ответа? Напишите в&nbsp;Telegram или&nbsp;позвоните, отвечу в&nbsp;тот&nbsp;же&nbsp;день.</p>
         <a href="tel:+79522875375" class="text-link rv">+7&nbsp;952&nbsp;<span class="nowrap">287-53-75</span></a>
-        <a href="https://t.me/+79522875375" class="text-link rv" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://t.me/timarapov" class="text-link rv" target="_blank" rel="noopener">Telegram</a>
       </div>
       <div class="faq-list">
         <details open><summary>Работаете по&nbsp;договору с&nbsp;юрлицом? Можно&nbsp;по&nbsp;безналу?</summary><div class="ans"><p>Да. Договор с&nbsp;компанией или&nbsp;агентством, предоплата 50% по&nbsp;счёту. Я&nbsp;самозанятый, после оплаты присылаю чек из&nbsp;«Мой налог» для&nbsp;бухгалтерии.</p></div></details>
-        <details><summary>Сколько&nbsp;стоит?</summary><div class="ans"><p>Будни декабря 150&nbsp;000&nbsp;₽. Пятницы и&nbsp;субботы 200&nbsp;000&nbsp;₽.</p></div></details>
+        <details><summary>Сколько&nbsp;стоит?</summary><div class="ans"><p>Будни декабря от&nbsp;150&nbsp;000&nbsp;₽. Пятницы и&nbsp;субботы 200&nbsp;000&nbsp;₽.</p></div></details>
         <details><summary>Можно совсем&nbsp;без&nbsp;конкурсов?</summary><div class="ans"><p>Да. Основа программы у&nbsp;меня живой диалог с&nbsp;залом. Интерактивы, если нужны, подбираю под&nbsp;компанию и&nbsp;согласую&nbsp;заранее.</p></div></details>
         <details><summary>У&nbsp;нас разный состав: от&nbsp;стажёров&nbsp;до&nbsp;директоров.</summary><div class="ans"><p>Это обычная ситуация. Никого не&nbsp;вытаскиваю на&nbsp;сцену силой: кто хочет, включается, кто не&nbsp;хочет, спокойно наблюдает&nbsp;и&nbsp;не&nbsp;скучает.</p></div></details>
         <details><summary>Нужно искать диджея и&nbsp;звук&nbsp;отдельно?</summary><div class="ans"><p>Нет. В&nbsp;моей команде свой диджей и&nbsp;технические подрядчики.</p></div></details>
@@ -1159,7 +1207,7 @@
 </footer>
 
 <div class="mbar" id="mbar">
-  <a href="https://t.me/+79522875375" class="btn btn-gold" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a>
+  <a href="https://t.me/timarapov" class="btn btn-gold" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a>
   <a href="tel:+79522875375" class="btn btn-line" aria-label="Позвонить">Позвонить</a>
 </div>
 
@@ -1169,7 +1217,7 @@
   <a href="#stories" data-sec="stories"><svg viewBox="0 0 24 24"><path d="M5 4.5h14v15H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg>Кейсы</a>
   <a href="#price" data-sec="price"><svg viewBox="0 0 24 24"><path d="M8 20V4h5.5a4 4 0 010 8H6M6 16h8"/></svg>Цена</a>
   <a href="#faq" data-sec="faq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 014.8.9c0 1.7-2.4 2.2-2.4 3.7"/><circle cx="12" cy="16.9" r=".6" fill="currentColor"/></svg>Вопросы</a>
-  <a href="https://t.me/+79522875375" class="tab-tg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.5 4.5L3.5 11l6 2.2 2.3 6.3 3.4-4.4 4.6 3.4z"/><path d="M9.5 13.2l11-8.7"/></svg>Написать</a>
+  <a href="https://t.me/timarapov" class="tab-tg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.5 4.5L3.5 11l6 2.2 2.3 6.3 3.4-4.4 4.6 3.4z"/><path d="M9.5 13.2l11-8.7"/></svg>Написать</a>
 </nav>
 
 <script>
