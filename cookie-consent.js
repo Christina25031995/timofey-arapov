@@ -54,7 +54,13 @@
     '#ta-cookie button:focus-visible{outline:2px solid #D4B47C;outline-offset:2px;}' +
     '@media (max-width:900px){#ta-cookie{bottom:calc(96px + env(safe-area-inset-bottom,0px));}}' +
     '#ta-cookie .ta-m{display:none}' +
-    '@media (max-width:900px){#ta-cookie p{white-space:normal;text-wrap:pretty}#ta-cookie .ta-d{display:none}#ta-cookie .ta-m{display:block}}';
+    '@media (max-width:900px){#ta-cookie p{white-space:normal;text-wrap:pretty}#ta-cookie .ta-d{display:none}#ta-cookie .ta-m{display:block}' +
+    '#ta-cookie{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;font-size:12.5px;line-height:1.35;width:calc(100vw - 20px)}' +
+    '#ta-cookie[hidden]{display:none}' +
+    '#ta-cookie p{margin:0;flex:1 1 auto;min-width:0}' +
+    '#ta-cookie .ta-btns{flex:0 0 auto;flex-wrap:nowrap;gap:6px}' +
+    '#ta-cookie button{flex:0 0 auto;min-height:36px;padding:8px 11px;font-size:10.5px;letter-spacing:.06em}' +
+    '#ta-cookie button .ta-m{display:inline}}';
 
   var banner = null;
 
@@ -70,10 +76,10 @@
     banner.hidden = true;
     banner.innerHTML =
       '<p class="ta-d">Используем cookie и&nbsp;Яндекс Метрику. <a href="' + POLICY + '">Подробнее</a></p>' +
-      '<p class="ta-m">Сайт использует cookie и&nbsp;Яндекс Метрику, чтобы считать посещения. <a href="' + POLICY + '">Подробнее о&nbsp;cookie</a></p>' +
+      '<p class="ta-m">Cookie и&nbsp;Метрика. <a href="' + POLICY + '">Подробнее</a></p>' +
       '<div class="ta-btns">' +
       '<button type="button" class="ta-accept">Принять</button>' +
-      '<button type="button" class="ta-necessary">Только необходимые</button>' +
+      '<button type="button" class="ta-necessary"><span class="ta-d">Только необходимые</span><span class="ta-m">Только нужные</span></button>' +
       '</div>';
     banner.querySelector('.ta-accept').addEventListener('click', function () {
       setChoice('all'); hideBanner(); loadMetrika();
