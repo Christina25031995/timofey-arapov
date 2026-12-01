@@ -16,8 +16,8 @@
 <meta property="og:title" content="Тимофей Арапов, ведущий свадеб и мероприятий">
 <meta property="og:description" content="Ведущий свадеб и мероприятий в Санкт-Петербурге с 2011 года. Живой юмор и настоящий контакт с гостями.">
 <meta property="og:image" content="https://arapovtimofey.ru/images/hero-timofey.jpg">
-<link rel="stylesheet" href="fonts/fonts.css">
-<script src="cookie-consent.js" defer></script>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script src="/cookie-consent.js" defer></script>
 <style>
   :root{
     --bg:#FFFFFF;
@@ -406,7 +406,7 @@
     color:#fff;mix-blend-mode:difference;
   }
   .reel-card{position:relative;z-index:1;cursor:pointer;}
-  .reel-main{grid-column:1 / span 6;}
+  .reel-main{grid-column:1 / span 6;align-self:start;}
   .reel-col{grid-column:8 / span 4;padding-top:40px;}
   .reel-note{
     font-size:12px;letter-spacing:.16em;text-transform:uppercase;line-height:1.9;
@@ -444,7 +444,7 @@
   @media (max-width:860px){
     .reel{padding-bottom:80px;}
     .reel-stage{display:block;margin-top:52px;}
-    .reel-word{position:relative;display:block;left:auto;top:auto;transform:none;text-align:center;font-size:23vw;margin:0 0 -6.5vw;}
+    .reel-word{position:relative;display:block;left:auto;top:auto;transform:none;text-align:center;font-size:23vw;margin:0 0 14px;}
     .reel-col{padding-top:0;}
     .reel-note{margin:36px 0 28px;}
     .reel-side{width:82%;margin-left:auto;}
@@ -482,8 +482,58 @@
     .tabbar a.cta{color:#111;background:#fff;}
     body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));}
   }
+  /* превью 23.10 */
+  .values-grid p{font-size:16px;}
+  .examples{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;border-top:1px solid var(--line);padding-top:32px;}
+  .ex-k{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+  .ex p,.ex li{font-size:17px;line-height:1.55;margin:0;}
+  .ex ul{margin:0;padding-left:20px;display:grid;gap:10px;}
+  .ex .ex-cap{margin-top:12px;font-size:14px;color:var(--muted);}
   a.phone{color:inherit;text-decoration:none;display:inline-block;}
   .contact-alt a{display:inline-block;padding:12px 4px;}
+  .reel-side + .reel-side{margin-top:48px;}
+  .reel-side .reel-media{aspect-ratio:4/3;}
+  .reel-media img[src*="reel-ceremony"]{object-position:center 4%;}
+  .reel-note{margin-bottom:48px;}
+  @media (min-width:861px){.reel-word{left:18px;top:auto;bottom:96px;transform:none;font-size:clamp(96px,10vw,150px);}}
+  .reel-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4;background:#000;}
+  @media (max-width:860px){.examples{grid-template-columns:1fr;gap:28px;}}
+  /* правки Кристины 23.10 */
+  @media (min-width:861px){.statement h2.two-lines{max-width:none;}.statement h2.two-lines span{display:block;white-space:nowrap;}}
+  .timeline{display:grid !important;grid-template-columns:repeat(3,1fr);gap:0 40px;}
+  .timeline .tl-item{border-bottom:none;border-top:0;flex-direction:column;gap:14px;padding:26px 0 30px;position:relative;}
+  .timeline .tl-item::before{content:'';position:absolute;left:0;right:-40px;top:0;height:1px;background:rgba(255,255,255,.22);}
+  .timeline .tl-item:nth-child(3n)::before{right:0;}
+  @media (min-width:861px) and (prefers-reduced-motion:no-preference){
+    .timeline.anim .tl-item::before{transform:scaleX(0);transform-origin:left;transition:transform .45s linear;transition-delay:calc(var(--i) * .45s);}
+    .timeline.anim .tl-item > *{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;transition-delay:calc(var(--i) * .45s + .12s);}
+    .timeline.anim.go .tl-item::before{transform:scaleX(1);}
+    .timeline.anim.go .tl-item > *{opacity:1;transform:none;}
+  }
+  @media (max-width:860px){.timeline .tl-item::before{right:0;}}
+  .timeline .tl-num{align-self:flex-start;flex:none;width:44px;height:44px;}
+  .ideas-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:8px;}
+  .ideas-row .ed-row{grid-template-columns:1fr;gap:0;border-bottom:none;}
+  .ideas-row .ed-num{display:none;}
+  .award-row{display:grid;grid-template-columns:repeat(5,1fr);margin:36px 0 56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .award-row div{padding:22px 20px 22px 0;}
+  .award-row div + div{padding-left:20px;border-left:1px solid var(--line);}
+  .award-row b{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:24px;line-height:1.15;margin-bottom:8px;}
+  .award-row span{display:block;font-size:13px;line-height:1.45;color:var(--muted);}
+  @media (min-width:1100px){.faq-quote{max-width:none;white-space:nowrap;font-size:clamp(19px,1.75vw,25px);}}
+  @media (max-width:860px){
+    .timeline{grid-template-columns:1fr 1fr;gap:0 24px;}
+    .ideas-row{grid-template-columns:1fr;}
+    .award-row{grid-template-columns:1fr 1fr;}
+    .award-row div,.award-row div + div{padding:18px 12px 18px 0;border-left:none;border-bottom:1px solid var(--line);}
+    .award-row div:last-child{grid-column:span 2;border-bottom:none;}
+  }
+  @media (max-width:420px){.timeline{grid-template-columns:1fr;}.timeline .tl-item{flex-direction:row;gap:18px;padding:20px 0;}.timeline .tl-num{width:36px;height:36px;font-size:14px;}}
+  /* дизайн-правки 24.10: без подписей и номеров над заголовками, крупнее текст */
+  .eyebrow{display:none !important;}
+  .intro .eyebrow,.faq .eyebrow{display:block !important;font-size:16px;letter-spacing:0;text-transform:none;margin-bottom:14px;}
+  .values-grid p,.faq-item p,.tl-text p,.interlude-compact p,.ed-row p,.interlude p,.ex .ex-cap{font-size:16px;}
+  .reel-info p,.video-card .vinfo p,.award-row span{font-size:14px;}
 </style>
 </head>
 <body>
@@ -507,18 +557,17 @@
 </header>
 
 <section class="hero">
-  <img class="bw" src="images/hero-timofey.jpg" alt="Тимофей Арапов, ведущий свадеб и мероприятий">
-  <!-- TODO: подтвердить у Тимофея актуальное количество проведённых мероприятий (на встрече звучала ориентировочная цифра 1000–1200, но она не подтверждена). Ниже оставлено прежнее значение с сайта. -->
+  <img class="bw" src="/images/hero-timofey.jpg" alt="Тимофей Арапов, ведущий свадеб и мероприятий">
   <div class="hero-badges">
     <div class="badge-big">
-      <div class="badge-title">Фина-<br>лист<br>NW&nbsp;'23</div>
-      <div class="badge-cap">Wedding Awards<br>Northwest 2023</div>
+      <div class="badge-title">Фина-<br>лист<br>2023</div>
+      <div class="badge-cap">Wedding Awards<br>Северо-Запад</div>
     </div>
     <div class="badge-big">
-      <div class="badge-title">Сере-<br>бро<br>NW&nbsp;'25</div>
-      <div class="badge-cap">Wedding Awards<br>Northwest 2025</div>
+      <div class="badge-title">Сере-<br>бро<br>2025</div>
+      <div class="badge-cap">Wedding Awards<br>Северо-Запад</div>
     </div>
-    <div class="badge-stat">800+&nbsp;мероприятий<br>с&nbsp;2011&nbsp;года</div>
+    <div class="badge-stat">Ведущий<br>с&nbsp;2011&nbsp;года</div>
     <div class="badge-stat">400+&nbsp;отзывов</div>
   </div>
 </section>
@@ -540,12 +589,12 @@
     <span class="eyebrow">01 · Для&nbsp;кого&nbsp;я</span>
     <h2>Кажется, нам по&nbsp;пути, если для&nbsp;вас&nbsp;важны</h2>
     <div class="values-grid">
-      <div><h4>Искренность</h4><p>Не&nbsp;играть весь день роль идеальных молодожёнов, а&nbsp;прожить его&nbsp;своими.</p></div>
-      <div><h4>Душевность</h4><p>Чтобы за&nbsp;одним столом можно было и&nbsp;посмеяться до&nbsp;слёз, и&nbsp;вдруг поговорить о&nbsp;действительно важном.</p></div>
-      <div><h4>Интеллект</h4><p>Юмор, который не&nbsp;требует выключать голову.</p></div>
-      <div><h4>Юмор</h4><p>Живой, возникающий здесь и&nbsp;сейчас, без&nbsp;чужих шуток, принесённых с&nbsp;чьей-то другой свадьбы.</p></div>
-      <div><h4>Комфорт</h4><p>Никто не&nbsp;тянет вас&nbsp;к&nbsp;микрофону и&nbsp;не&nbsp;решает за&nbsp;вас, что&nbsp;сегодня будет весело, а&nbsp;что&nbsp;нет.</p></div>
-      <div><h4>Танцы</h4><p>Музыка и&nbsp;атмосфера, под&nbsp;которую действительно хочется танцевать, а&nbsp;не&nbsp;отсиживаться за&nbsp;столом.</p></div>
+      <div><h4>Искренность</h4><p>Не&nbsp;играть в&nbsp;красивую картинку, жить&nbsp;ей.</p></div>
+      <div><h4>Душевность</h4><p>Посмеяться и&nbsp;поговорить о&nbsp;важном. Подарить родителям летающего змея, как&nbsp;символ любимого воспоминания из&nbsp;детства. Это&nbsp;пример с&nbsp;одной&nbsp;свадьбы.</p></div>
+      <div><h4>Интеллект</h4><p>Вы&nbsp;тоже проговорили про&nbsp;себя это&nbsp;слово, чтобы понять, что&nbsp;оно правильно написано?</p></div>
+      <div><h4>Юмор</h4><p>После падения арки на&nbsp;церемонии от&nbsp;ветра облегчить атмосферу поможет только юмор. Однажды я&nbsp;сказал так: «У&nbsp;кого-то есть нашатырь? У&nbsp;нас обморок».</p></div>
+      <div><h4>Комфорт</h4><p>Тосты говорят те, кто хочет, без&nbsp;принуждения. Насильно не&nbsp;тащим на&nbsp;сцену никого. Даже ведущего.</p></div>
+      <div><h4>Танцы</h4><p>В&nbsp;картотеке моего диджея и&nbsp;зумерский плейлист, и&nbsp;две песни для&nbsp;бабушки, и&nbsp;«верни мой&nbsp;2008». «Хоп&nbsp;хей ла-ла-лей» тоже&nbsp;споём.</p></div>
     </div>
   </div>
 </section>
@@ -556,10 +605,10 @@
     <h2 class="big-statement">Можно долго рассказывать, какой я&nbsp;ведущий.<br>Лучше покажу.</h2>
     <p class="lead one-line">Шоурил и&nbsp;живые моменты с&nbsp;настоящих свадеб.</p>
     <div class="reel-stage">
-      <div class="reel-word" aria-hidden="true">Showreel</div>
-      <div class="reel-card reel-main" data-video="video/showreel.mp4">
+      <div class="reel-card reel-main" data-kinescope="wynNqxbhsPc7SzGaK5Jf4F">
+        <div class="reel-word" aria-hidden="true">Showreel</div>
         <div class="reel-media">
-          <img src="images/reel-showreel.jpg?v=2" alt="Тимофей Арапов ведёт выездную свадьбу" loading="lazy">
+          <img src="/images/reel-showreel.jpg?v=2" alt="Тимофей Арапов ведёт выездную свадьбу" loading="lazy">
           <span class="reel-num">01</span>
           <span class="reel-tag"><i></i>Rec</span>
           <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring1" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#ring1" textLength="292">Смотреть · Шоурил · Смотреть · Шоурил ·</textPath></text></svg></span>
@@ -568,14 +617,21 @@
       </div>
       <div class="reel-col">
         <div class="reel-note">Настоящие свадьбы<br>и&nbsp;живые эмоции<br>гостей</div>
-        <!-- Фрагмент выездной регистрации (2:20). Полную запись Тимофей выложит на видеоплощадку, тогда заменить на неё -->
-        <div class="reel-card reel-side" data-video="video/ceremony.mp4">
+        <div class="reel-card reel-side" data-kinescope="3YyQ76eH9tXHgv5fpkBJGt">
           <div class="reel-media">
-            <img src="images/reel-ceremony.jpg?v=2" alt="Тимофей Арапов ведёт выездную регистрацию" loading="lazy">
+            <img src="/images/reel-ceremony.jpg?v=2" alt="Тимофей Арапов ведёт выездную регистрацию" loading="lazy">
             <span class="reel-num">02</span>
             <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring2" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#ring2" textLength="292">Смотреть · Церемония · Смотреть · Церемония ·</textPath></text></svg></span>
           </div>
-          <div class="reel-info"><h4>Церемония</h4><p>Живые моменты выездной регистрации</p></div>
+          <div class="reel-info"><h4>Церемония</h4><p>Выездная регистрация целиком, 29&nbsp;минут</p></div>
+        </div>
+        <div class="reel-card reel-side" data-video="/korporativy/video/game-promo.mp4">
+          <div class="reel-media">
+            <img src="/korporativy/video/game-promo.jpg" alt="Тимофей Арапов показывает фокусы гостям" loading="lazy">
+            <span class="reel-num">03</span>
+            <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring3" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#ring3" textLength="292">Смотреть · Фокусы · Смотреть · Фокусы ·</textPath></text></svg></span>
+          </div>
+          <div class="reel-info"><h4>Фокусы</h4><p>Интерактив, в&nbsp;который включается весь&nbsp;зал</p></div>
         </div>
       </div>
     </div>
@@ -585,15 +641,13 @@
 <section class="about" id="about">
   <div class="wrap">
     <div class="about-photo">
-      <!-- TODO: заменить на актуальный портрет Тимофея с новой фотосессии -->
-      <img class="bw" src="images/about-timofey.jpg" alt="Тимофей Арапов, портрет" loading="lazy">
+      <img class="bw" src="/korporativy/images/hero-cat.jpg" alt="Тимофей Арапов с котом" loading="lazy">
     </div>
     <div class="about-text">
       <span class="eyebrow">03 · Кто&nbsp;я</span>
       <h2 class="about-title">Обычный ведущий, который<br class="br-desk"> пару лет назад сам стал женихом</h2>
-      <!-- TODO: подтвердить точное количество проведённых мероприятий (обсуждалось ориентировочно 1000–1200, но цифра не подтверждена) -->
-      <p class="lead">За&nbsp;годы работы, сотни мероприятий, несколько выступлений «у&nbsp;первых лиц» (сам в&nbsp;шоке), финал Wedding Awards Northwest в&nbsp;2023-м и&nbsp;серебро в&nbsp;2025-м.</p>
-            <div class="groom-promo video-card" data-video="video/groom-2023.mp4"><div class="video-thumb"><img class="groom-poster" src="video/groom-2023.jpg" alt="Тимофей Арапов, видео 2023" loading="lazy"><div class="play-btn"></div></div><div class="vinfo"><h4>Тимофей, жених</h4><p>Каково это, оказаться по&nbsp;другую сторону свадьбы</p></div></div>
+      <p class="lead">За&nbsp;годы работы, сотни мероприятий, несколько выступлений «у&nbsp;первых лиц» (сам в&nbsp;шоке), финал Wedding Awards Северо-Запад в&nbsp;2023-м и&nbsp;серебро в&nbsp;2025-м.</p>
+            <div class="groom-promo video-card" data-video="/video/groom-2023.mp4"><div class="video-thumb"><img class="groom-poster" src="/video/groom-2023.jpg" alt="Тимофей Арапов, видео 2023" loading="lazy"><div class="play-btn"></div></div><div class="vinfo"><h4>Тимофей, жених</h4><p>Каково это, оказаться по&nbsp;другую сторону свадьбы</p></div></div>
       <p>Пару лет назад я&nbsp;сам стал женихом, и&nbsp;решил пройти этот путь до&nbsp;конца, а&nbsp;не&nbsp;наблюдать со&nbsp;стороны. Оказалось, выбрать оттенок столовых приборов, задача не&nbsp;проще, чем&nbsp;вести вечер на&nbsp;150&nbsp;человек. А&nbsp;вопрос «зачем звать тётю Катю» волнует не&nbsp;только гостей.</p>
       <p>Опыт «с&nbsp;другой стороны» изменил мою программу: называть каждого гостя по&nbsp;имени, слушать и&nbsp;рассказывать истории, обязательно говорить «спасибо» родителям, и&nbsp;быть на&nbsp;празднике другом, а&nbsp;не&nbsp;функцией с&nbsp;микрофоном.</p>
       <p>Перед каждым праздником вникаю в&nbsp;историю пары: как&nbsp;познакомились, что&nbsp;было важного на&nbsp;пути друг к&nbsp;другу, кого обязательно нужно упомянуть. Узнаю, как&nbsp;зовут маму и&nbsp;лучшую подругу, и&nbsp;те&nbsp;мелочи, которые знают только близкие, и&nbsp;аккуратно вплетаю это&nbsp;в&nbsp;программу, а&nbsp;не&nbsp;в&nbsp;дежурные фразы. Поэтому гости потом говорят: «интеллигентный ведущий», то&nbsp;есть внимательнее, а&nbsp;не&nbsp;громче.</p>
@@ -604,38 +658,34 @@
 </section>
 
 <section class="statement">
-  <img class="bw" src="images/statement-kind.jpg?v=2" alt="Тимофей Арапов смеётся вместе с гостями" loading="lazy" style="object-position:70% 30%;">
+  <img class="bw" src="/images/statement-kind.jpg?v=2" alt="Тимофей Арапов смеётся вместе с гостями" loading="lazy" style="object-position:70% 30%;">
   <div class="statement-text">
     <div class="wrap">
       <h2 class="one-line">Хороший ведущий, это&nbsp;не&nbsp;громче, а&nbsp;добрее.</h2>
-      <span class="cap">Тимофей Арапов, ведущий свадеб и&nbsp;мероприятий</span>
     </div>
   </div>
 </section>
 
 <section class="gallery">
-  <div class="gallery-heading">Фотогалерея</div>
+  <div class="gallery-heading">Моменты</div>
     <div class="gallery-grid">
-    <figure><img src="images/gallery-01.jpg?v=2" alt="Тимофей Арапов смеётся вместе с парой" loading="lazy"></figure>
-    <figure><img src="images/gallery-02.jpg?v=2" alt="Гости запускают бумажные самолётики за свадебным столом" loading="lazy"></figure>
-    <figure><img src="images/gallery-03.jpg?v=2" alt="Гости играют на лужайке на выездной свадьбе" loading="lazy"></figure>
-    <figure><img src="images/gallery-04.jpg?v=2" alt="Тимофей Арапов с микрофоном в белом пиджаке" loading="lazy"></figure>
-    <figure><img src="images/gallery-05.jpg?v=2" alt="Свадебный стол на лужайке, вид сверху" loading="lazy"></figure>
-    <figure><img src="images/gallery-06.jpg?v=2" alt="Тимофей Арапов в белом пиджаке на вечеринке" loading="lazy"></figure>
-    <figure><img src="images/gallery-07.jpg?v=2" alt="Тимофей Арапов ведёт свадьбу" loading="lazy"></figure>
-    <figure><img src="images/gallery-08.jpg?v=2" alt="Выездная свадьба на лужайке, вид сверху" loading="lazy"></figure>
-    <figure><img src="images/gallery-09.jpg?v=2" alt="Тимофей Арапов на танцполе в синем свете" loading="lazy"></figure>
+    <figure><img src="/images/gallery-01.jpg?v=2" alt="Тимофей Арапов смеётся вместе с парой" loading="lazy"></figure>
+    <figure><img src="/images/gallery-02.jpg?v=2" alt="Гости запускают бумажные самолётики за свадебным столом" loading="lazy"></figure>
+    <figure><img src="/images/gallery-03.jpg?v=2" alt="Гости играют на лужайке на выездной свадьбе" loading="lazy"></figure>
+    <figure><img src="/images/gallery-n4.jpg" alt="Тимофей Арапов смеётся вместе с родителями молодожёнов" loading="lazy"></figure>
+    <figure><img src="/images/gallery-05.jpg?v=2" alt="Свадебный стол на лужайке, вид сверху" loading="lazy"></figure>
+    <figure><img src="/images/gallery-n6.jpg" alt="Тимофей Арапов с микрофоном рядом с невестой и женихом" loading="lazy"></figure>
+    <figure><img src="/images/gallery-n7.jpg" alt="Тимофей Арапов в хороводе гостей с невестой" loading="lazy"></figure>
+    <figure><img src="/images/gallery-08.jpg?v=2" alt="Выездная свадьба на лужайке, вид сверху" loading="lazy"></figure>
+    <figure><img src="/images/gallery-balcony.jpg" alt="Тимофей Арапов с микрофоном на балконе усадьбы" loading="lazy"></figure>
   </div>
-  <div class="gallery-cap">Живые лица. Настоящие моменты.</div>
 </section>
 
 <section class="statement">
-  <img class="bw" src="images/scatter-fullbg.jpg" alt="Тимофей Арапов отходит в сторону, уступая внимание гостям" loading="lazy">
+  <img class="bw" src="/images/scatter-fullbg.jpg" alt="Тимофей Арапов отходит в сторону, уступая внимание гостям" loading="lazy">
   <div class="statement-text">
     <div class="wrap">
-      <h2>Ведущий, не&nbsp;центр свадьбы. Он&nbsp;рядом с&nbsp;вами.</h2>
-      <p>Иногда мы&nbsp;так&nbsp;торопимся, что&nbsp;пропускаем важные моменты. Сегодня, точно не&nbsp;пропустим.</p>
-      <span class="cap">Тимофей Арапов, ведущий свадеб и&nbsp;мероприятий</span>
+      <h2 class="two-lines"><span>Не&nbsp;в&nbsp;центре свадьбы, а&nbsp;рядом.</span> <span>Чтобы вы&nbsp;не&nbsp;пропустили важные&nbsp;моменты.</span></h2>
     </div>
   </div>
 </section>
@@ -643,68 +693,51 @@
 <section id="approach">
   <div class="wrap">
     <div class="inset-photo">
-      <img class="bw" src="images/scatter-window.jpg" alt="Тимофей Арапов, портрет" loading="lazy">
-      <span>Тимофей Арапов</span>
+      <img class="bw" src="/images/scatter-window.jpg" alt="Тимофей Арапов, портрет" loading="lazy">
     </div>
     <span class="eyebrow">04 · Подход</span>
     <h2 class="approach-title">Я&nbsp;начинал в&nbsp;2011-м с&nbsp;классической школы<br><em>и&nbsp;постепенно от&nbsp;неё отошёл</em></h2>
     <p class="lead">Профессиональную базу и&nbsp;умение держать зал я&nbsp;оставил себе. А&nbsp;вот бесконечную череду конкурсов, почти&nbsp;нет.</p>
-    <div class="ed-list ed-cols">
-      <div>
-        <div class="ed-row"><div class="ed-num">01</div><div><h4>Личный подход</h4><p>Вникаю в&nbsp;историю пары: как&nbsp;познакомились, кого обязательно отметить, как&nbsp;зовут маму и&nbsp;лучшую подругу, и&nbsp;использую эти детали в&nbsp;программе, а&nbsp;не&nbsp;общие фразы.</p></div></div>
-        <div class="ed-row"><div class="ed-num">02</div><div><h4>Живой разговор, а&nbsp;не&nbsp;сценарий</h4><p>Говорю с&nbsp;гостями, а&nbsp;не&nbsp;просто вызываю их&nbsp;к&nbsp;микрофону по&nbsp;пунктам программы. Лучшие моменты вечера часто начинаются с&nbsp;чьей-то простой истории.</p></div></div>
+    <div class="examples">
+      <div class="ex">
+        <span class="ex-k">Игра «Три слова»</span>
+        <p>Каждый гость пишет три слова про&nbsp;себя, а&nbsp;мы угадываем, кто это и&nbsp;с&nbsp;какой историей они&nbsp;связаны. Однажды написали «машина, озеро, трактор». Так&nbsp;мы узнали, как&nbsp;жених с&nbsp;другом утопили машину.</p>
       </div>
-      <div>
-        <div class="ed-row"><div class="ed-num">03</div><div><h4>Участвует, кто сам хочет</h4><p>Никого не&nbsp;тяну к&nbsp;микрофону силой. Каждый сам решает, включаться или&nbsp;наблюдать.</p></div></div>
-        <div class="ed-row"><div class="ed-num">04</div><div><h4>Вдохновляюсь не&nbsp;сценариями</h4><p>Хорошим кино, разговорами по&nbsp;душам, семьёй, свободой. Мне&nbsp;интереснее придумать момент под&nbsp;вашу семью, чем&nbsp;принести ещё один «авторский конкурс».</p></div></div>
+      <div class="ex">
+        <span class="ex-k">Живой разговор, а&nbsp;не&nbsp;сценарий</span>
+        <ul>
+          <li>Давайте знакомиться: кто приехал не&nbsp;из&nbsp;Петербурга? Откуда вы и&nbsp;как&nbsp;долго добирались?</li>
+          <li>Какое ваше любимое воспоминание с&nbsp;молодожёнами?</li>
+        </ul>
+        <p class="ex-cap">Примеры вопросов, которые я&nbsp;задаю гостям.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="values">
-  <div class="wrap">
-    <span class="eyebrow">05 · Ценности</span>
-    <h2>Если мы&nbsp;совпадаем по&nbsp;ценностям, нам будет легко сделать вашу свадьбу вместе</h2>
-    <div class="values-grid">
-      <div><h4>Семья</h4><p>Место, куда хочется возвращаться в&nbsp;любой день.</p></div>
-      <div><h4>Свобода</h4><p>Не&nbsp;люблю, когда всё&nbsp;расписано по&nbsp;минутам, ни&nbsp;в&nbsp;жизни, ни&nbsp;на&nbsp;свадьбе.</p></div>
-      <div><h4>Хорошие фильмы</h4><p>Особенно старое итальянское кино. Оттуда чувство юмора и&nbsp;лёгкость, а&nbsp;не&nbsp;из&nbsp;шоу.</p></div>
-      <div><h4>Разговоры по&nbsp;душам</h4><p>Один настоящий разговор ценнее десяти вежливых.</p></div>
-      <div><h4>Путешествия</h4><p>Автодом, дорога, новые города. И&nbsp;каждый год ненадолго к&nbsp;морю.</p></div>
-      <div><h4>Строю дом своими руками</h4><p>Собственный дом, который строю сам, по&nbsp;шагам.</p></div>
     </div>
   </div>
 </section>
 
 <section class="process" id="process">
   <div class="wrap">
-    <span class="eyebrow">06 · Процесс</span>
+    <span class="eyebrow">05 · Процесс</span>
     <h2>Как&nbsp;проходит работа со&nbsp;мной</h2>
-    <p class="lead">От&nbsp;первого разговора до&nbsp;дня свадьбы, вот что&nbsp;происходит на&nbsp;каждом шаге.</p>
     <div class="timeline">
       <div class="tl-item"><div class="tl-num">1</div><div class="tl-text"><h4>Встреча или&nbsp;созвон, около часа</h4><p>До&nbsp;подписания договора открыто рассказываю, как&nbsp;строится программа, показываю примеры. Вы&nbsp;делитесь пожеланиями, и&nbsp;вместе понимаем, подходим&nbsp;ли&nbsp;друг другу.</p></div></div>
       <div class="tl-item"><div class="tl-num">2</div><div class="tl-text"><h4>Бронирование даты</h4><p>Договор и&nbsp;15% от&nbsp;гонорара. Дата закрепляется только за&nbsp;вами. Остаток, в&nbsp;день мероприятия.</p></div></div>
       <div class="tl-item"><div class="tl-num">3</div><div class="tl-text"><h4>Собираем программу вокруг&nbsp;вас</h4><p>Истории, люди, музыка, идеи и&nbsp;то, что&nbsp;важно именно&nbsp;вам.</p></div></div>
       <div class="tl-item"><div class="tl-num">4</div><div class="tl-text"><h4>Остаюсь на&nbsp;связи</h4><p>Отвечаю на&nbsp;организационные вопросы с&nbsp;момента брони и&nbsp;до&nbsp;свадьбы. Да, даже если стало тревожно в&nbsp;воскресенье вечером.</p></div></div>
-      <div class="tl-item"><div class="tl-num">5</div><div class="tl-text"><h4>Финальная встреча</h4><p>За&nbsp;неделю до&nbsp;свадьбы сверяем все&nbsp;детали и&nbsp;правим программу.</p></div></div>
-      <div class="tl-item"><div class="tl-num">6</div><div class="tl-text"><h4>День&nbsp;Х</h4><p>Чёткий тайминг. Вы&nbsp;всегда знаете, что&nbsp;будет дальше.</p></div></div>
+      <div class="tl-item"><div class="tl-num">5</div><div class="tl-text"><h4>Финальная встреча</h4><p>За&nbsp;месяц до&nbsp;свадьбы сверяем все&nbsp;детали и&nbsp;прописываем тайминг программы.</p></div></div>
+      <div class="tl-item"><div class="tl-num">6</div><div class="tl-text"><h4>День&nbsp;Х</h4><p>Следуем таймингу, но&nbsp;всегда готовы к&nbsp;импровизации.</p></div></div>
     </div>
   </div>
 </section>
 
 <section id="ideas">
   <div class="wrap">
-    <span class="eyebrow">07 · Развлечения</span>
+    <span class="eyebrow">06 · Развлечения</span>
     <h2>Развлечения, которые не&nbsp;выглядят как&nbsp;обязаловка</h2>
-    <div class="ed-list ed-cols">
-      <div>
+    <div class="ideas-row">
         <div class="ed-row"><div class="ed-num">·</div><div><h4>Традиции</h4><p>Обсуждаем, что&nbsp;для&nbsp;вас&nbsp;лично важно сохранить, без&nbsp;шаблона «как&nbsp;у&nbsp;всех».</p></div></div>
-        <div class="ed-row"><div class="ed-num">·</div><div><h4>Музыкальные паузы</h4><p>Каждые 35–40&nbsp;минут, танцы и&nbsp;отдых, музыка подбирается под&nbsp;вкус пары.</p></div></div>
-      </div>
-      <div>
         <div class="ed-row"><div class="ed-num">·</div><div><h4>Разные поколения за&nbsp;одним столом</h4><p>Ваши друзья и&nbsp;бабушка могут сидеть рядом, и&nbsp;никому не&nbsp;должно быть неловко, не&nbsp;через отдельные «конкурсы для&nbsp;бабушек», а&nbsp;через разговор и&nbsp;внимание к&nbsp;каждому.</p></div></div>
-      </div>
+        <div class="ed-row"><div class="ed-num">·</div><div><h4>Музыкальные паузы</h4><p>Каждые 35–40&nbsp;минут, танцы и&nbsp;отдых, музыка подбирается под&nbsp;вкус пары.</p></div></div>
     </div>
   </div>
 </section>
@@ -725,18 +758,6 @@
     <div class="faq-quote">«Хочется, чтобы было весело, но&nbsp;чтобы свадьба всё&nbsp;равно оставалась про&nbsp;вас, а&nbsp;не&nbsp;про&nbsp;ведущего.»</div>
     <div class="faq-grid">
       <div class="faq-item">
-        <h4>А&nbsp;если гости не&nbsp;захотят участвовать?</h4>
-        <p>Никого не&nbsp;тяну к&nbsp;микрофону силой. Чувствую настроение зала и&nbsp;предлагаю участие там, где оно возникает само.</p>
-      </div>
-      <div class="faq-item">
-        <h4>Не&nbsp;станет&nbsp;ли&nbsp;ведущий главным героем нашей свадьбы?</h4>
-        <p>Нет. Я&nbsp;не&nbsp;в&nbsp;центре, я&nbsp;рядом. Главные здесь вы&nbsp;и&nbsp;ваши люди, а&nbsp;моя работа, помочь этому дню случиться.</p>
-      </div>
-      <div class="faq-item">
-        <h4>Что&nbsp;если что-то пойдёт не&nbsp;по&nbsp;плану?</h4>
-        <p>За&nbsp;годы бывало разное: свадьба без&nbsp;жениха, отключение света посреди вечера, двадцать минут держал зал перед выходом артиста. Справлялись, справимся и&nbsp;в&nbsp;этот&nbsp;раз.</p>
-      </div>
-      <div class="faq-item">
         <h4>Получится&nbsp;ли&nbsp;объединить очень разных гостей и&nbsp;поколения?</h4>
         <p>Да. Ваши друзья и&nbsp;бабушка вполне могут оказаться за&nbsp;одним разговором, дело не&nbsp;в&nbsp;конкурсах, а&nbsp;в&nbsp;том, чтобы поговорить с&nbsp;каждым.</p>
       </div>
@@ -746,20 +767,20 @@
 
 <section id="awards">
   <div class="wrap">
-    <span class="eyebrow">08 · Награды и&nbsp;отзывы</span>
+    <span class="eyebrow">07 · Награды и&nbsp;отзывы</span>
     <h2>Опыт, который можно проверить</h2>
-    <div class="badges-row">
-      <span>Финалист Wedding Awards NW&nbsp;2023</span>
-      <span>Серебро Wedding Awards NW&nbsp;2025</span>
-      <span>400+&nbsp;отзывов</span>
-      <!-- TODO: Тимофей на встрече отметил, что ещё думает над формулировкой этого пункта — уточнить финальный текст перед публикацией -->
-      <span>Вёл мероприятия у&nbsp;первых&nbsp;лиц</span>
+    <div class="award-row">
+      <div><b>Финалист</b><span>Wedding Awards <span class="nowrap">Северо-Запад</span>&nbsp;2023</span></div>
+      <div><b>Серебро</b><span>Wedding Awards <span class="nowrap">Северо-Запад</span>&nbsp;2025</span></div>
+      <div><b>Топ-10</b><span>ведущих <span class="nowrap">Северо-Запада</span> по&nbsp;версии Wedding&nbsp;Awards</span></div>
+      <div><b>400+</b><span>отзывов от&nbsp;пар и&nbsp;гостей</span></div>
+      <div><b>Первые лица</b><span>вёл их&nbsp;мероприятия</span></div>
     </div>
     <div class="review-grid">
       <div class="review-card">
-        <span class="fear">Переживали, что&nbsp;вместо ведущего получат тамаду</span>
-        <p>«У&nbsp;нас&nbsp;будет ведущий, но&nbsp;у&nbsp;нас&nbsp;не&nbsp;будет тамады», эту разницу родители пары поняли только после самого праздника.</p>
-        <div class="who">Наталья Елистратова, свадьба 17.10.2025</div>
+        <span class="fear">Хотели, чтобы ведущий чувствовал гостей</span>
+        <p>«Чутко считывал наше настроение и&nbsp;настроение гостей: где-то рассмешил, где-то растрогал до&nbsp;слёз, а&nbsp;где-то просто дал время на&nbsp;личные поздравления и&nbsp;побыть вдвоём с&nbsp;женихом. А&nbsp;викторина вообще огонь!»</p>
+        <div class="who">Анастасия Жигайло</div>
       </div>
       <div class="review-card">
         <span class="fear">Боялись, что&nbsp;с&nbsp;новым человеком будет неловко</span>
@@ -779,7 +800,6 @@
         <p>На&nbsp;что&nbsp;обратить внимание и&nbsp;какие вопросы задать на&nbsp;первой встрече, чтобы потом не&nbsp;жалеть о&nbsp;выборе.</p>
       </div>
       <div class="guide-cta">
-        <!-- TODO: заменить href на актуальную ссылку на PDF -->
         <a href="#" class="btn btn-primary">Скачать гайд</a>
       </div>
     </div>
@@ -790,7 +810,6 @@
         <p>Идеи подарков, которые удивят и&nbsp;запомнятся надолго.</p>
       </div>
       <div class="guide-cta">
-        <!-- TODO: ссылка на PDF гайда необычных подарков (материал от Тимофея) -->
         <a href="#" class="btn btn-primary">Скачать гайд</a>
       </div>
     </div>
@@ -801,13 +820,11 @@
   <div class="wrap">
     <span class="eyebrow">Контакты</span>
     <h2>Давайте вместе создавать историю</h2>
-    <p class="lead">Я&nbsp;рядом, чтобы помочь вам&nbsp;сделать этот день вашим. Расскажите о&nbsp;своём празднике, отвечу и&nbsp;подскажу, как&nbsp;лучше начать подготовку.</p>
     <a class="phone" href="tel:+79522875375">+7&nbsp;952&nbsp;287-53-75</a>
     <div class="contact-buttons">
-      <a href="https://t.me/+79522875375" class="btn btn-ghost-dark" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a>
+      <a href="https://t.me/timarapov" class="btn btn-ghost-dark" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a>
       <div class="contact-alt">
         <a href="https://vk.com/timarapov" class="text-link" target="_blank" rel="noopener">ВКонтакте</a>
-        <a href="https://wa.me/79522875375" class="text-link" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>
   </div>
@@ -815,7 +832,7 @@
 
 <footer>
   Тимофей Арапов, ведущий свадеб и&nbsp;мероприятий, <span class="nowrap">Санкт-Петербург</span>
-  <span class="legal">Самозанятый Арапов Тимофей Сергеевич, ИНН&nbsp;781714508345 · <a href="privacy/">Политика обработки персональных данных</a> · <a href="#cookie-settings">Настройки cookie</a></span>
+  <span class="legal">Самозанятый Арапов Тимофей Сергеевич, ИНН&nbsp;781714508345 · <a href="/privacy/">Политика обработки персональных данных</a> · <a href="#cookie-settings">Настройки cookie</a></span>
 </footer>
 
 <script>
@@ -893,6 +910,15 @@
 
 <script>
   // Видео в карточках: загружается только по нажатию
+  document.querySelectorAll('.reel-card[data-kinescope]').forEach((card) => card.addEventListener('click', () => {
+    if (card.classList.contains('playing')) return;
+    const f = document.createElement('iframe');
+    f.src = 'https://kinescope.io/embed/' + card.dataset.kinescope + '?autoplay=1';
+    f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+    f.setAttribute('allowfullscreen', ''); f.title = 'Видео';
+    card.querySelector('.reel-media').appendChild(f);
+    card.classList.add('playing');
+  }));
   document.querySelectorAll('.reel-card[data-video]').forEach((card) => card.addEventListener('click', () => {
     if (card.classList.contains('playing')) return;
     const v = document.createElement('video');
@@ -934,6 +960,15 @@
     }
     window.addEventListener('scroll', onTab, { passive: true });
     onTab();
+  })();
+</script>
+<script>
+  // Таймлайн «Как проходит работа со мной»: линия прорисовывается слева направо
+  (function(){
+    const box=document.querySelector('#process .timeline'); if(!box||!('IntersectionObserver' in window)) return;
+    [...box.children].forEach((el,i)=>el.style.setProperty('--i',i));
+    box.classList.add('anim');
+    new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){box.classList.add('go');o.disconnect();}})},{threshold:.3}).observe(box);
   })();
 </script>
 </body>
