@@ -898,12 +898,9 @@
   .story-more[open] summary::after{transform:rotate(45deg);}
   /* 21.11 Замечание Тимофея: на телефоне фото на первом экране обрезалось полосой 16:9. Квадрат, кадр целиком */
   @media (max-width:900px){.hero-photo{aspect-ratio:1/1 !important;}}
-  /* 21.11 Точки-разделители только на телефоне: балагур, кейсы, стоимость */
+  /* 01.12 Точки у названий разделов, только на телефоне (просьба Тимофея) */
   @media (max-width:900px){
-    .fear > div::before,.op-list li::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:.18em;}
-    .story ol{list-style:none;padding-left:0;}
-    .story ol li{position:relative;padding-left:18px;}
-    .story ol li::before{content:'';position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent);}
+    section h2[data-split]::before{content:'';display:block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin:0 0 18px;}
   }
   /* 21.11 Фотоблок «Моменты»: лента фотоплёнки, кадры целиком, одной высоты */
   .moments{padding-top:0;padding-bottom:96px;}
